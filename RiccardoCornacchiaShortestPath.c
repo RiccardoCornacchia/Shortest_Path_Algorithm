@@ -23,7 +23,7 @@ typedef struct Grafo
 
 /*FUNZIONE CHE MI PERMETTE DI LEGGERE I DATI DAL FILE FORNITO IN INPUT. IN costo_cell SAlVO IL COSTO FISSO PER OGNI CELLA ATTRAVERSATA,
 IN costo_height SALVO IL COSTO ULTERIORE PER CALCOLARE IL COSTO DI PASSAGGIO TRA CELLE ADIACENTI, IN n E m SALVO IL NUMERO DI RIGHE E COLONNE
-RISPETTIVAMENTE E H è LA MATRICE IN CUI SONO SALVATE LE ALTEZZE MEDIE SUL LIVELLO DEL MARE DELLE CELLE */
+RISPETTIVAMENTE E H Ã¨ LA MATRICE IN CUI SONO SALVATE LE ALTEZZE MEDIE SUL LIVELLO DEL MARE DELLE CELLE */
 void leggi_dati(unsigned int *costo_cell, unsigned int *costo_height, unsigned int *n, unsigned int *m, int H[250][250], FILE *file)
 {
     int i;
@@ -189,7 +189,7 @@ int rilassamento(int sorgente, int destinazione, int peso_singolo, long int peso
     return 1;
 }
 
-/*FUNZIONE RICORSIVA CHE STAMPA IL CAMMINO MINIMO CIOè LE CELLE CHE SI DEVONO ATTRAVERSARE PER OTTENERE TALE CAMMINO. LO FACCIO GRAZIE AL VETTORE
+/*FUNZIONE RICORSIVA CHE STAMPA IL CAMMINO MINIMO CIOÃ¨ LE CELLE CHE SI DEVONO ATTRAVERSARE PER OTTENERE TALE CAMMINO. LO FACCIO GRAZIE AL VETTORE
 precedente, NEL QUALE SONO SALVATI PER OGNI INDICE (AL QUALE CORRISPONDE UN NODO) IL NODO CHE LO PRECEDE NEL CAMMINO MINIMO*/
 void stampa_cammino_minimo(int precedente[], int n, int m, int ultimo_nodo)
 {
@@ -212,8 +212,8 @@ void stampa_cammino_minimo(int precedente[], int n, int m, int ultimo_nodo)
 }
 
 /*ALGORITMO DI BELLMAN-FORD PER TROVARE IL CAMMINO MINIMO. partenza E arrivo SONO RISPETTIVAMENTE IL NODO DI PARTENZA E QUELLO DI ARRIVO.
-L'ALGORITMO è STATO OTTIMIZZATO GRAZIE ALLA VARIBILE flag: ESSA PERMETTE DI CONTARE LE VOLTE IN CUI IL RILASSAMENTO NON è AVVENUTO; SE IN UNA
-FASE DI RILASSAMENTO DEGLI ARCHI NON è STATA EFFETTUATA ALCUNA MODIFICA, L'ALGORITMO SI BLOCCA*/
+L'ALGORITMO Ã¨ STATO OTTIMIZZATO GRAZIE ALLA VARIBILE flag: ESSA PERMETTE DI CONTARE LE VOLTE IN CUI IL RILASSAMENTO NON Ã¨ AVVENUTO; SE IN UNA
+FASE DI RILASSAMENTO DEGLI ARCHI NON Ã¨ STATA EFFETTUATA ALCUNA MODIFICA, L'ALGORITMO SI BLOCCA*/
 long int Bellman_Ford_cammino_minimo(Grafo *grafo, int partenza, int arrivo, int righe, int colonne)
 {
     int numero_nodi;
@@ -234,7 +234,7 @@ long int Bellman_Ford_cammino_minimo(Grafo *grafo, int partenza, int arrivo, int
     precedente = (int*)malloc(sizeof(int) * numero_nodi);
     assert(precedente != NULL);
 
-    /*INIZIALIZZO I PESI A "INFINITO" (USO IL VALORE MASSIMO CHE PUò ASSUMERE UNA VARIABILE DI TIPO LONG INT)
+    /*INIZIALIZZO I PESI A "INFINITO" (USO IL VALORE MASSIMO CHE PUÃ² ASSUMERE UNA VARIABILE DI TIPO LONG INT)
     E IL VETTORE CHE MEMORIZZA I NODI PRECEDENTI A -1*/
     for(i = 0; i < numero_nodi; i++)
     {
@@ -255,7 +255,7 @@ long int Bellman_Ford_cammino_minimo(Grafo *grafo, int partenza, int arrivo, int
             }
         }
     }
-    /*IL COSTO TOTALE DEL PERCORSO è SALVATO NELL'ULTIMO INDICE DEL VETTORE peso*/
+    /*IL COSTO TOTALE DEL PERCORSO Ã¨ SALVATO NELL'ULTIMO INDICE DEL VETTORE peso*/
     costo_totale = peso[arrivo];
 
     /*STAMPO IL PERCORSO*/
@@ -296,7 +296,7 @@ int main( int argc, char *argv[] )
         return EXIT_FAILURE;
     }
 
-    /*INIZIALIZZO LE VARIABILI ALLE QUALI ASSEGNERò I DATI DA FILE*/
+    /*INIZIALIZZO LE VARIABILI ALLE QUALI ASSEGNERÃ² I DATI DA FILE*/
     costo_cell = 0;
     costo_height = 0;
     n = 0;
@@ -352,7 +352,7 @@ int main( int argc, char *argv[] )
     /*ACQUISISCO IL COSTO TOTALE DALL'ALGORITMO DI BELLMAN_FORD. (0 E (m*n)-1 SONO IL GRAFO DI PARTENZA E QUELLO DI ARRIVO*/
     costo_totale = Bellman_Ford_cammino_minimo(grafo, 0, (m*n)-1, n, m);
 
-    /*AL COSTO TOTALE AGGIUNGO costo_cell PERCHé IL CAMMINO MINIMO SU K NODI PASSA PER K-1 ARCHI*/
+    /*AL COSTO TOTALE AGGIUNGO costo_cell PERCHÃ© IL CAMMINO MINIMO SU K NODI PASSA PER K-1 ARCHI*/
     costo_totale += costo_cell;
 
     printf("-1 -1\n");
